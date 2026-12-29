@@ -40,10 +40,4 @@ Move entirely from GUI consoles to PowerShell for Active Directory object provis
 - Negative testing (confirming out-of-scope users are *not* restricted) is just as critical as positive testing to prevent accidental domain-wide lockouts.
 - Provisioning groups, users, and memberships via PowerShell with explicit Distinguished Names eliminates manual placement errors.
 
-## Screenshot Checklist
 
-Upload sanitized captures to `./images/` when exporting your Lab 9 submission screenshots:
-- `01-ps-marketing-group-user-member.png`: PowerShell creation & verification of `Marketing`, `bslydell`, and group membership
-- `02-gpo-control-panel-block-settings.png`: GPMC Settings tab showing policy enabled with comment
-- `03-bslydell-control-panel-blocked.png`: Blocked Control Panel + `whoami` as `justjuice\bslydell`
-- `04-pgibbons-control-panel-allowed.png`: Open Control Panel + `whoami` / `gpupdate` as `justjuice\pgibbons`
