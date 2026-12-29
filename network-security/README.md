@@ -1,36 +1,45 @@
-# Network Security: Packet Forensics, Wireless Auditing & Firewall Engineering
+# Projects
 
-This folder documents four hands-on network security projects completed across isolated virtualized and wireless lab environments, progressing from deep packet inspection and wireless cryptographic auditing to multi-zone enterprise and OT firewall architecture using **pfSense**.
+**Author:** Jahaziel Manuel Mateo Perez  
+**LinkedIn:** [linkedin.com/in/mateojaha](https://www.linkedin.com/in/mateojaha)
 
-> **Authorized Lab Scope Notice:** Every capture, wireless key-recovery demonstration, and firewall policy documented in this track was executed strictly inside instructor-authorized classroom and data-center lab environments against dedicated lab access points (`ByteBrew-Guest`, `ByteBrew-Admin`) and simulated networks (`nbcoast.io`, `elfnet.io`).
+A multi-subject portfolio of hands-on technical projects, lab guides, and writeups. Each topic lives in its own folder with documentation, configurations, and supporting lab evidence as the portfolio grows.
 
----
+## Project Categories
 
-## Tools & Lab Infrastructure
+| Category | Description | Core Technologies & Tools | Status |
+| :--- | :--- | :--- | :--- |
+| **[Endpoint Protection](./endpoint-protection/)** | Five-part Windows enterprise security series covering DISA STIG hardening, GPO host firewall control, Trellix ePO/ENS deployment, Active Directory sync, behavioral Exploit Prevention Expert Rules, and Data Loss Prevention (DLP). | VMware Workstation, Trellix ePO 5.10, Trellix ENS 10.7, Trellix DLP 11.14, DISA STIG / SCAP, Active Directory, GPO, PowerShell | Complete |
+| **[Social Engineering & Phishing Simulation](./social-engineering/)** | **1st Place - Golden Phish Award (December 2026).** Authorized, lab-only social engineering and phishing awareness simulation built on VMware Workstation using GoPhish and an isolated lab mail server (SMTP), covering phishing triage, fictional OSINT personas, targeted lures, landing pages, telemetry analysis, and layered mitigations. | VMware Workstation, GoPhish, Lab Mail Server (SMTP), Kali Linux, Thunderbird, HTML/CSS, MITRE ATT&CK (`T1566`, `T1056`) | Complete |
+| **[Network Security](./network-security/)** | Four-part network defense and analysis track covering Wireshark packet forensics, authorized WEP and WPA/WPA2-PSK wireless security auditing, high-availability pfSense enterprise firewall architecture with CARP, and segmented IT/OT/CONTROL firewall enforcement. | Wireshark, Kali Linux, VMware Workstation, ALFA USB Adapter, Aircrack-ng Suite, Xen (XCP-NG), pfSense 2.9, CARP, tcpdump | Complete |
 
-| Tool / Component | Role in the Track |
-| :--- | :--- |
-| **Wireshark** | Deep packet inspection, TCP/HTTP/DNS/ARP/sFlow/ADP stream dissection, anomaly triage, and forensic attribution. |
-| **VMware Workstation & Kali Linux** | Virtualized security lab workstation (`KaliNet`) with USB hardware passthrough for wireless packet capture and auditing. |
-| **ALFA USB Wireless Adapter (Realtek RTL8812AU)** | External 802.11a/b/g/n/ac adapter supporting monitor mode and packet injection for authorized WEP/WPA2 testing. |
-| **Aircrack-ng Suite & `rockyou.txt`** | Wireless auditing tools (`airmon-ng`, `airodump-ng`, `aireplay-ng`, `aircrack-ng`) used for AP discovery, ARP replay, EAPOL handshake capture, and offline key recovery. |
-| **Xen / XCP-NG & Apache Guacamole** | Saint John academic data-center hypervisor and browser gateway hosting the multi-firewall pfSense, Active Directory, and Linux lab topologies. |
-| **pfSense 2.9.0-RELEASE (FreeBSD)** | Enterprise perimeter and internal segmentation firewalls configured with CARP high availability, alias-driven least-privilege rules, NAT, and centralized logging. |
-| **`tcpdump` & Zone Validation Suites** | Low-level firewall interface packet capture (`tcpdump -e -n -ttt -vvv`) paired with automated rule verification (`Track Walker`, `Maritime Rail Dispatch`, `Prep & Landing`). |
+## Repository Structure
 
----
+```text
+projects/
+|-- README.md
+|-- .gitignore
+|-- endpoint-protection/
+|   |-- README.md
+|   |-- 01-system-hardening-stig-gpo-firewall/
+|   |-- 02-trellix-epo-deployment-self-protection/
+|   |-- 03-ad-integration-ens-scanning/
+|   |-- 04-access-protection-exploit-prevention/
+|   `-- 05-trellix-dlp-exfiltration-prevention/
+|-- social-engineering/
+|   |-- README.md
+|   |-- 01-phishing-email-analysis/
+|   |-- 02-target-personas-and-osint-mapping/
+|   |-- 03-gophish-campaign-and-tactics/
+|   `-- 04-results-human-factors-mitigations/
+`-- network-security/
+    |-- README.md
+    |-- 01-wireshark-packet-analysis-and-forensics/
+    |-- 02-wireless-security-wep-wpa2-auditing/
+    |-- 03-pfsense-enterprise-firewall-architecture/
+    `-- 04-pfsense-segmented-ot-control-practical/
+```
 
-## Writeup Index
+## Ethical Use & Lab Scope Disclaimer
 
-| # | Project / Writeup | Focus Area | Key Artifacts & Outcomes |
-| :---: | :--- | :--- | :--- |
-| **01** | **[Wireshark Packet Analysis & Network Forensics](./01-wireshark-packet-analysis-and-forensics/)** | Deep Packet Inspection & Incident Attribution | Protocol triage across TCP anomalies, Linux backdoor detection (`$6$` SHA-512), sFlow/ADP/DNS analysis, plus a full forensic PCAP investigation tracing anonymous threats across an unsecured Apple Wi-Fi router via HTTP cookies (8 screenshots). |
-| **02** | **[Authorized WEP & WPA/WPA2-PSK Wireless Auditing](./02-wireless-security-wep-wpa2-auditing/)** | Wireless Cryptography & Blue Team Hardening | End-to-end lab guide recovering WEP keys via ARP replay (`483,479 IVs` -> `DE:FE:C8:ED:01`) and WPA-PSK credentials via EAPOL handshake capture + `rockyou.txt` (`chunkymonkey`), followed by enterprise Wi-Fi mitigations (21 screenshots). |
-| **03** | **[pfSense Enterprise HA Firewall Architecture (NB Coast & Central)](./03-pfsense-enterprise-firewall-architecture/)** | Dual-Firewall HA, CARP & Least-Privilege Egress | Multi-AS railroad topology (`LAN`, `YARD`, `CTC`) behind dual pfSense firewalls (`nbcc-hb-fw1`, `nbcc-hb-fw2`) with CARP VIPs, NAT port forwarding, alias-based egress controls, DNS troubleshooting, and live Dispatch verification (9 screenshots). |
-| **04** | **[pfSense Segmented IT / OT / CONTROL Practical (`elfnet.io`)](./04-pfsense-segmented-ot-control-practical/)** | OT / SCADA Segmentation & Automated Validation | Bare-metal Xen console provisioning to full least-privilege `LAN`, `OT`, and `CONTROL` rulesets on `xmas-fw-01.elfnet.io`, achieving 100% pass rates across all 25 automated firewall checks (9/9 LAN, 6/6 OT, 10/10 CONTROL) and live telemetry validation (9 screenshots). |
-
-## Core Skills Demonstrated
-
-* **Packet Forensics & Protocol Analysis:** TCP stream reconstruction, HTTP POST/Cookie correlation, User-Agent OS fingerprinting, Ethernet/ARP analysis, TCP error diagnosis, DNS/sFlow/ADP inspection.
-* **Wireless Security Assessment:** Monitor mode configuration, 802.11 target profiling, WEP IV statistical weaknesses, WPA 4-way EAPOL handshake mechanics, deauthentication detection, and WPA3/802.1X hardening.
-* **Firewall & Network Segmentation Engineering:** Multi-zone pfSense deployment (`WAN`, `LAN`, `YARD`/`OT`, `CTC`/`CONTROL`), CARP first-hop redundancy, alias-based ruleset governance, explicit default-deny enforcement, NAT forwarding, `uRPF` (`RFC 3704`), and live `tcpdump` troubleshooting.
+All packet captures, wireless security audits, firewall deployments, simulated phishing campaigns, and defensive validations documented in this repository were conducted strictly inside isolated, instructor-approved academic lab environments using dedicated lab hardware, fictional networks, and test accounts. No unauthorized systems, public networks, or real user data were targeted.
