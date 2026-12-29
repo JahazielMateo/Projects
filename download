@@ -1,0 +1,26 @@
+# Exclude raw lab artifacts, dumps, wordlists, and binary samples
+*.pcap
+*.pcapng
+*.rt
+*.bin
+*.exe
+*.vbs
+*.doc
+*.wav
+*.pot
+*.potfile
+*.gpg
+*.asc
+*.kbx
+hashes*.txt
+project.txt
+wordlist*.txt
+lm_*.txt
+remaining.txt
+secrets*.txt
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
