@@ -31,18 +31,3 @@ This folder sits alongside [`../endpoint-protection/`](../endpoint-protection/),
 - **Diagnostics & Resilient Traffic Engineering:** Diagnosing cross-VNet NSG and routing failures via Azure Network Watcher, validating intersite TCP connectivity via Run Command PowerShell, load-balancing web tiers at Layer 4 (Azure Load Balancer), and configuring URL path-based routing (`/image/`, `/video/`) at Layer 7 (Azure Application Gateway).
 
 ---
-
-## Repository Navigation
-
-```text
-cloud-administration/
-├── .gitignore
-├── README.md
-├── SECURITY_SANITIZATION_CHECKLIST.md
-├── 01-entra-id-identities-and-groups/
-├── 02-subscriptions-management-groups-rbac/
-├── 03-azure-policy-tags-and-locks/
-├── 04-virtual-networking-nsgs-and-private-dns/
-├── 05-intersite-connectivity-and-network-watcher/
-└── 06-load-balancer-and-application-gateway/
-```
