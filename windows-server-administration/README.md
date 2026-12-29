@@ -50,20 +50,3 @@ The lab simulates a multi-subnet enterprise Windows environment built for redund
 
 ---
 
-## Repository Navigation
-
-```text
-windows-server-administration/
-├── .gitignore
-├── README.md
-├── 01-adds-forest-and-primary-dc/
-├── 02-secondary-dc-and-replication/
-├── 03-ou-design-users-and-prestaging/
-├── 04-redundant-dns-scavenging-and-bpa/
-├── 05-dhcp-scopes-backups-and-domain-join/
-├── 06-dhcp-failover-reservations-and-ptr/
-├── 07-gpo-deployment-and-modeling/
-├── 08-powershell-ad-and-control-panel-gpo/
-├── 09-granular-user-gpo-control/
-└── 10-print-and-document-services/
-```
