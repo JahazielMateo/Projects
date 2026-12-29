@@ -4,33 +4,40 @@
 
 ## Lab Objective
 
-Demonstrate surgical, least-disruptive endpoint governance for an executive VIP user (`blumbergh`): rather than removing the entire Windows Calculator application, locate and enable a granular User Configuration Administrative Template policy (`NoGraphingCalc`) that disables only Graphing mode while keeping standard Calculator functionality intact across any domain workstation where the user signs in.
+Deliver surgical, least-disruptive endpoint governance for an executive user (`blumbergh`): rather than removing the entire Windows Calculator app, locate and configure a granular User Configuration Administrative Template policy (`NoGraphingCalc`) that disables only Graphing mode while preserving Standard and Scientific calculator functionality across any domain workstation.
 
 ## Environment Specifics
 
 | Component | Configuration |
 | :--- | :--- |
 | **Target OU & Security Group** | `OU=Executives,OU=JJStaff,DC=justjuice,DC=io` / Global Security Group `Executives` |
-| **Target Domain User** | Bill Lumbergh (`blumbergh`), member of `Executives` SG |
-| **GPO Name & Link** | `NoGraphingCalc` linked to `JJStaff > Executives` |
-| **Policy Scope** | **User Configuration** (follows the user across workstations without affecting other users on the same PC) |
+| **Target Domain User** | Bill Lumbergh (`blumbergh@justjuice.io`), member of `Executives` SG |
+| **GPO Name & Policy Path** | `NoGraphingCalc` -> `User Configuration > Administrative Templates > Windows Components > Calculator` |
+| **Policy Setting** | **Allow Graphing Calculator** = `Disabled` (documented via GPO Comment) |
 
-## Implementation Workflow
+## Implementation Summary
 
-1. **AD Environment Preparation:** Created the `Executives` Global Security Group and `blumbergh` user account inside `JJStaff > Executives` and added `blumbergh` to `Executives`. Verified with `Get-ADGroup executives`, `Get-ADUser blumbergh`, and `Get-ADGroupMember -Identity "executives"`.
-2. **Independent Policy Discovery & Documentation:**
-   - Searched `User Configuration > Administrative Templates` inside Group Policy Management Editor to locate the granular Windows Calculator graphing restriction (`Allow graphing calculator` = Disabled / blocked).
-   - Configured the setting inside `NoGraphingCalc`, documented the business purpose and date in the GPO comment field, and verified visibility under the GPMC **Settings** tab.
-3. **Client-Side Verification (`JJ-WINCLIENT-01`):**
-   - Signed in as `blumbergh`, refreshed policies with `gpupdate`, launched Windows Calculator to verify Graphing mode was unavailable while Standard/Scientific modes remained usable, and verified identity via `whoami`.
+1. **AD Environment Preparation:** Created the `Executives` Global Security Group and `blumbergh` account inside `JJStaff > Executives` and verified membership with `Get-ADGroup`, `Get-ADUser`, and `Get-ADGroupMember`.
+2. **Independent Policy Discovery & Documentation:** Located `Allow Graphing Calculator` under `Windows Components/Calculator`, set it to **Disabled** inside `NoGraphingCalc` linked to `Executives`, added the administrative comment, and verified under the GPMC Settings tab.
+3. **Client-Side Enforcement Verification:** Logged into `JJ-WINCLIENT-01` as `justjuice\blumbergh`, refreshed policy with `gpupdate`, verified Graphing mode appeared greyed out in Windows Calculator while Standard and Scientific modes remained usable, and confirmed context with `whoami`.
 
-## Architectural Distinction: Granular Feature Control vs. Broad App Lockdowns
+## Architectural Distinction
 
-Unlike Labs 8 (`MSStoreBlock`) and 9 (`Control Panel Block`), which blocked entire applications or administrative consoles for departmental groups, Lab 10 applies a **surgical feature-level restriction** inside a single application. Because it is configured under **User Configuration** and linked to `JJStaff > Executives`, the restriction follows the executive across any domain-joined PC without degrading productivity or impacting non-executive users sharing the same hardware.
+Whereas Modules 07 and 08 blocked entire applications (`Microsoft Store`, `Control Panel`), Module 09 enforces **feature-level surgical control** inside an application under **User Configuration**, so the restriction follows the executive across workstations without interrupting core work or impacting other users sharing the PC.
 
-## Screenshot Checklist
+## Verified Lab Evidence
 
-Upload sanitized captures to `./images/` when exporting your Lab 10 submission screenshots:
-- `01-executives-group-user-member.png`: `Get-ADGroup executives`, `Get-ADUser blumbergh`, and `Get-ADGroupMember`
-- `02-gpo-nographingcalc-settings-comment.png`: GPMC Settings tab showing policy configured with comment
-- `03-blumbergh-calc-graphing-blocked-whoami.png`: Windows Calculator with Graphing mode disabled + `whoami` as `justjuice\blumbergh`
+### Figure 1: PowerShell Get-ADGroup executives confirming Executives Global Security Group
+![PowerShell Get-ADGroup executives confirming Executives Global Security Group](./images/01-get-adgroup-executives.png)
+
+### Figure 2: PowerShell Get-ADUser blumbergh confirming Bill Lumbergh in Executives OU
+![PowerShell Get-ADUser blumbergh confirming Bill Lumbergh in Executives OU](./images/02-get-aduser-blumbergh.png)
+
+### Figure 3: PowerShell Get-ADGroupMember confirming blumbergh membership in Executives SG
+![PowerShell Get-ADGroupMember confirming blumbergh membership in Executives SG](./images/03-get-adgroupmember-executives.png)
+
+### Figure 4: GPMC Settings tab showing Allow Graphing Calculator set to Disabled with documentation comment
+![GPMC Settings tab showing Allow Graphing Calculator set to Disabled with documentation comment](./images/04-gpo-nographingcalc-settings-comment.png)
+
+### Figure 5: Windows Calculator showing Graphing mode disabled while Standard/Scientific remain active for justjuice\blumbergh
+![Windows Calculator showing Graphing mode disabled while Standard/Scientific remain active for justjuice\blumbergh](./images/05-blumbergh-graphing-disabled-whoami.png)
